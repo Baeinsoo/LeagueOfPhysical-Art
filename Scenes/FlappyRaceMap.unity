@@ -159406,9 +159406,10 @@ MonoBehaviour:
   MoteReach: 0.5
   DiveCharge: 1
   DiveMinFallRatio: 0.75
-  DiveRate: 2.2
+  DiveRate: 0.4
   DiveStartRate: 0.05
   DiveRampSeconds: 0.8
+  DiveFullRate: 2.2
   StunLoss: 0.3
   ComboOverride: 1
   ComboStep: 0
