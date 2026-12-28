@@ -31,8 +31,8 @@ Material:
     m_Ints: []
     m_Floats:
     - _DepthScale: 0.18
-    - _LightThreshold: 0.72
-    - _MidThreshold: 0.45
+    - _LightThreshold: 0.42
+    - _MidThreshold: 0.24
     - _OutlineWidth: 0
     - _RimPower: 3
     - _RimStrength: 0.35
