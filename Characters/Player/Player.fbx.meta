@@ -434,6 +434,11 @@ ModelImporter:
       position: {x: -0.0027991736, y: -0.005618496, z: -0.008280377}
       rotation: {x: 0.70710707, y: 0.00000004238446, z: 0.00000027480152, w: 0.70710653}
       scale: {x: 1, y: 1, z: 0.99999994}
+    - name: Left_ArmHalf
+      parentName: 
+      position: {x: 0.019288037, y: -0.016723469, z: -0.0040985364}
+      rotation: {x: 0.01021373, y: 0.13285539, z: -0.56103474, w: 0.81699765}
+      scale: {x: 1.0000001, y: 1, z: 1}
     - name: Neck
       parentName: 
       position: {x: -0.032687698, y: -0.004638065, z: 0.0000000046913007}
@@ -504,6 +509,11 @@ ModelImporter:
       position: {x: -0.007981367, y: -0.0058516604, z: 0.003165993}
       rotation: {x: 0.7071072, y: 0.0000000756891, z: 0.0000004164141, w: 0.7071064}
       scale: {x: 1.0000001, y: 1.0000001, z: 1}
+    - name: RightArmHalf
+      parentName: 
+      position: {x: -0.025329048, y: -0.004119381, z: -0.0031575072}
+      rotation: {x: -0.03306804, y: -0.060609248, z: 0.31822085, w: 0.9454991}
+      scale: {x: 1, y: 1, z: 0.99999994}
     armTwist: 0.5
     foreArmTwist: 0.5
     upperLegTwist: 0.5
