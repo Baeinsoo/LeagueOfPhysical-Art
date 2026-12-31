@@ -175769,6 +175769,8 @@ MonoBehaviour:
   - 0.21
   - 0.23
   ComboTailGain: 0.25
+  EvenStart: 1
+  FirstGateLow: 0
 --- !u!114 &998773431
 MonoBehaviour:
   m_ObjectHideFlags: 0
