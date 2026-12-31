@@ -1,4 +1,4 @@
-# 새 얼굴용 표정 9칸 + 민얼굴 바탕 → ../game/{Face,FaceMask,Head}_{g}.png
+# 새 얼굴용 표정 9칸 + 민얼굴 바탕 → ../game/{Face,FaceMask,Head,HairMask}_{g}.png. 눈은 높이 0.274 위, 입은 0.267 아래(셰이더가 0.27에서 가른다). 머리카락 표시는 전부 초록
 import numpy as np
 from PIL import Image,ImageDraw
 from scipy import ndimage as nd
@@ -79,7 +79,7 @@ for g in('Boy','Girl'):
     for c in range(9):
         m=(ri*3+ci)==c;al,cc=cells[c];idx=nd.distance_transform_edt(al<.15,return_indices=True)[1];cc=cc[tuple(idx)];q=[sz[m],sx[m]]
         at[m,3]=nd.map_coordinates(al,q,order=3).clip(0,1)*255;at[m,:3]=np.stack([nd.map_coordinates(cc[...,i],q,order=1,mode='nearest') for i in range(3)],-1);gm[m]=nd.map_coordinates(masks[c],q,order=1).clip(0,1)
-    Image.fromarray(np.uint8(at.clip(0,255).round())).save(f'../game/Face_{g}.png');Image.fromarray(np.uint8(np.stack([gm*0,gm*255,gm*0],-1))).save(f'../game/FaceMask_{g}.png')
+    Image.new('RGB',(32,32),(0,255,0)).save(f'../game/HairMask_{g}.png');Image.fromarray(np.uint8(at.clip(0,255).round())).save(f'../game/Face_{g}.png');Image.fromarray(np.uint8(np.stack([gm*0,gm*255,gm*0],-1))).save(f'../game/FaceMask_{g}.png')
     s=[Image.fromarray(np.uint8((base*(1-cells[c][0][...,None])+cells[c][1]*cells[c][0][...,None]).clip(0,255))).crop((40,170,660,760)) for c in range(9)];o=Image.new('RGB',(1860,1770));[o.paste(i,((j%3)*620,(j//3)*590)) for j,i in enumerate(s)];o.save(f'at_{g}.png')
 o=Image.new('RGB',(1800,860))
 for i,g in enumerate(('Boy','Girl')):o.paste(Image.open(f'at_{g}.png').resize((895,852),3),(i*905,0))

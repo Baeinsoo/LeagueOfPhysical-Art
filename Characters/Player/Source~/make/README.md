@@ -7,7 +7,7 @@
 ```bash
 PYTHON=<numpy·scipy·Pillow가 있는 파이썬> BLENDER=<블렌더 5.2> bash make.sh
 ```
-약 2분 걸린다. 결과는 `game/out/*.npz`와 `game/{Head,Face,FaceMask}_*.png`이고, 같은 재료면 같은 값이 나온다.
+약 2분 걸린다. 결과는 `game/out/*.npz`와 `game/{Head,Face,FaceMask,HairMask}_*.png`이고, 같은 재료면 같은 값이 나온다.
 결과를 `Source~`와 `Textures`에 복사한 다음 클라 저장소에서 FBX를 만들고 에디터 메뉴로 넣는다.
 
 1. `blender -b --factory-startup -P Tools/Blender/player_rig.py -- <출력.fbx>`
@@ -24,7 +24,7 @@ PYTHON=<numpy·scipy·Pillow가 있는 파이썬> BLENDER=<블렌더 5.2> bash m
 | 6 | `body/oa3.py` · `oao.py` · `vote.py` · `mask.py` | 옷이 늘 가리는 면을 광선 투표로 고른다 |
 | 7 | `game/body.py` | 두 몸을 같은 순서로 줄인다. 점 구성이 같게 남는다 |
 | 8 | `game/asm.py` | 한 파일로 묶는다 |
-| 9 | `bald/nine.py` · `atlas.py` | 표정 아홉 칸과 민얼굴 바탕 그림을 만든다 |
+| 9 | `bald/nine.py` · `atlas.py` | 표정 아홉 칸과 민얼굴 바탕, 머리카락 표시 그림을 만든다. 눈은 칸 높이 0.27 위, 입은 아래에 둔다(셰이더가 거기서 가른다) |
 
 확인용: `game/chk.py`(반대쪽 뼈, 옷 밖으로 나온 살), `game/zoom.sh`(자세를 정해 확대해서 그린다), `body/sec.py`(겨드랑이 단면).
 
