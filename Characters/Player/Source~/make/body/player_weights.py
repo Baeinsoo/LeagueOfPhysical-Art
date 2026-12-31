@@ -1,8 +1,8 @@
 """선수 몸(소년·소녀)의 뼈 가중치를 계산한다. "이 점은 이 뼈를 얼마나 따라가나"를 점마다 정하는 일이다.
 
-실행:  python Tools/Blender/player_weights.py solve          -> Source~/player_weights.npz (약 1분, numpy·scipy 필요)
-       python Tools/Blender/player_weights.py check [파일]   -> 자세마다 얼마나 늘어나고 살이 비치는지 잰 표
-다음 순서:  player_rig.py 가 이 결과로 FBX를 만든다.
+평소에는 bw3.py·share.py 가 가져다 쓴다. 바꾸기 전 원본(Archive~)을 읽기만 하고 덮어쓰지 않는다.
+실행:  python player_weights.py solve          -> solved.npz (원본의 가중치를 다시 푼다. 약 1분, numpy·scipy 필요)
+       python player_weights.py check [파일]   -> 자세마다 얼마나 늘어나고 살이 비치는지 잰 표
 
 방법:  게임 동작과 극단 자세(player_poses.npz)를 모두 넣고, 아래를 가장 잘 지키는 가중치를 찾는다.
        1) 이웃한 점 사이 길이가 덜 늘어난다   2) 살과 그 위의 옷, 겉감과 안감이 붙어 움직인다   3) 면이 뒤집히지 않는다
@@ -529,6 +529,6 @@ if __name__ == '__main__':
         for part, w in result.items():
             used = np.where(w.any(0))[0]
             packed[part + '/W'], packed[part + '/names'] = w[:, used].astype(np.float32), np.array([BONES[i] for i in used])
-        np.savez_compressed(WEIGHTS, **packed)
+        np.savez_compressed('solved.npz', **packed)
     elif command == 'check':
         check(load(sys.argv[2] if len(sys.argv) > 2 else WEIGHTS))

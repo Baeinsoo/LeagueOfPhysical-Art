@@ -8,8 +8,12 @@ body/vote_*.npz
 body/hid_*.npy
 body/bw3_*.txt
 body/sec.png
+body/solved.npz
 bald/n9_*.npz
 bald/at_*.npz
 game/*.npz
 game/*.png
 game/out/
+bald/n9_*.png
+bald/at_*.png
+bald/zz.png

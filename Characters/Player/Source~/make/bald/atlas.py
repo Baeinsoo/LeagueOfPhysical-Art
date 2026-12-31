@@ -69,6 +69,20 @@ for g in('Boy','Girl'):
         good=[j+1 for j in range(k) if (mx[j]>.8 and sz[j]>260 and cx[j]<150 and not (cz[j]>975 and sz[j]<1500) and not (cx[j]<20 and cz[j]>950)) or (95<cx[j]<152 and 838<cz[j]<880 and wd[j]<160 and mx[j]>.12 and sz[j]>12) or (cx[j]<60 and cz[j]<865 and mx[j]>.4)]
         gk=nd.binary_dilation(np.isin(l,good),disk(2));al=np.where(gk&~((ZZ<836)&(abs(XX)>95)),al,0)
         r=over((al,cc),B[c]);cells.append(r);masks.append(B[c][0])
+    #  마무리: 또렷한 그림에서 떨어진 흐린 찌꺼기를 지우고, 볼 표시는 아홉 칸에 똑같이 찍는다(깜박일 때 칸이 바뀌어도 그대로 보인다)
+    def marks(al,c):   # 볼 자리 안에 통째로 들어 있는 작은 조각들
+        l,k=nd.label(al>.06);i=range(1,k+1);f=lambda q,v:q(v,l,i);ok=(f(nd.minimum,abs(XX))>84)&(f(nd.maximum,abs(XX))<172)&(f(nd.minimum,ZZ)>832)&(f(nd.maximum,ZZ)<886)&(f(nd.sum,np.ones_like(al))<700);return l,[j+1 for j in np.nonzero(ok)[0]]
+    def blush(src,side):
+        al,cc=cells[src];l,b=marks(al,src);b=[q for q in b if side[l==q].all()];w=nd.sum(al,l,b);keep=np.isin(l,[b[q] for q in np.argsort(w)[::-1][:3]]);return np.where(keep,al,0),cc
+    if g=='Boy':B3=blush(0,XX>0)
+    else:   # 왼쪽 셋이 가장 깨끗하다. 오른쪽은 그것을 옮겨 찍는다(기우는 방향이 같다)
+        L=blush(0,XX<0);cx=XX[L[0]>.3];d=int(round(-(cx.min()+cx.max())/450*699));R=(np.roll(L[0],d,1),np.roll(L[1],d,1));B3=over(L,R)
+    for c in range(9):
+        al,cc=cells[c];a=im[c]
+        if c==5 and g=='Girl':   # 소용돌이 눈알은 살과 색이 비슷해 빼기로 못 뜬다. 반듯한 타원이라 그 안을 통째로 쓴다
+            yy,xx=np.ogrid[:a.shape[0],:a.shape[1]];e=np.maximum(*[np.clip((1-np.hypot((xx-x)/75.,(yy-492.5)/81.))*75+.5,0,1) for x in(205,495.5)]);al=np.maximum(al*(e==0),e);cc=np.where(e[...,None]>0,a,cc)
+        if c==5 and g=='Boy':al=np.where((cc[...,0]-cc[...,2]>18)&(lum(cc)>70)&(ZZ>880)&(B[c][0]<.05),0,al)
+        l,b=marks(al,c);al=np.where(np.isin(l,b),0,al);al=np.where(nd.binary_dilation(al>.55,disk(2)),al,0);cells[c]=over((al,cc),B3)
     #  민얼굴: 보통 얼굴에서 눈·눈썹·입·볼을 지운다
     w=nd.binary_dilation((al0>.06)|(cells[0][0]>.05),disk(5));w&=~((abs(XX)<30)&(ZZ>862)&(ZZ<905));base=tt.copy();sm=under(tt,~w,9);sm2=under(tt,~w,30);k=nd.gaussian_filter((~w).astype(float),9);k=np.clip(k*8,0,1)[...,None];fl=sm*k+sm2*(1-k);wf=nd.gaussian_filter(w.astype(float),2.5)[...,None];base=tt*(1-wf)+fl*wf
     w=nd.binary_dilation((al0>.05)|(cells[0][0]>.05),disk(9));w|=w[:,::-1];r_=np.hypot(XX/192,(ZZ-965)/222);sy=(tt+tt[:,::-1])/2;K=[(~w&(abs(r_-c)<.05)) for c in np.arange(0,1.3,.05)];col=np.array([np.median(sy[k],0) if k.sum()>200 else [np.nan]*3 for k in K]);cs=np.arange(0,1.3,.05)
