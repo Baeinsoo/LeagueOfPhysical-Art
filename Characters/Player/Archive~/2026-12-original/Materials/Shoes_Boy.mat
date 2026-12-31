@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Shoes_Boy
+  m_Shader: {fileID: 4800000, guid: c8304fbf61cf262498d81b4298123afc, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: f2340e9e484ad2140af1175b72616a07, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RegionMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.3
+    - _Gloss: 0
+    - _GlossPower: 18
+    - _HairInGreen: 0
+    - _OutlineInset: 0.012
+    - _OutlineWidth: 1.6
+    - _RimPower: 2.8
+    - _RimStrength: 0.06
+    - _ShadeDepth: 0.8
+    - _ShadowSkip: 0.9
+    - _Smooth: 0.75
+    - _Softness: 0.2
+    - _Threshold: 0.48
+    - _UseFace: 0
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BottomColor: {r: 0.1764706, g: 0.2509804, b: 0.77254903, a: 1}
+    - _FaceEyes_ST: {r: 0.3333333, g: 0.3333333, b: 0, a: 0.6666667}
+    - _FxTint: {r: 0, g: 0, b: 0, a: 0}
+    - _HairColor: {r: 0.1764706, g: 0.18039216, b: 0.54509807, a: 1}
+    - _OwnBottomColor: {r: 0.1764706, g: 0.2509804, b: 0.77254903, a: 1}
+    - _OwnHairColor: {r: 0.1764706, g: 0.18039216, b: 0.54509807, a: 1}
+    - _OwnSkinColor: {r: 0.9764706, g: 0.7490196, b: 0.68235296, a: 1}
+    - _OwnTopColor: {r: 0.19215687, g: 0.2627451, b: 0.8039216, a: 1}
+    - _RimColor: {r: 1, g: 0.9, b: 0.8, a: 1}
+    - _SkinColor: {r: 0.9764706, g: 0.7490196, b: 0.68235296, a: 1}
+    - _TopColor: {r: 0.19215687, g: 0.2627451, b: 0.8039216, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
