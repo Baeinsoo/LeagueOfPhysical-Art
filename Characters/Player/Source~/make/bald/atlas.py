@@ -1,4 +1,4 @@
-# 새 얼굴용 표정 9칸 + 민얼굴 바탕 → ../game/{Face,FaceMask,Head,HairMask}_{g}.png. 눈은 높이 0.274 위, 입은 0.267 아래(셰이더가 0.27에서 가른다). 머리카락 표시는 전부 초록
+# 새 얼굴용 표정 9칸 + 민얼굴 바탕 → ../game/{Face,FaceMask,Head,HairMask}_{g}.png. 눈은 높이 0.274 위, 입은 0.267 아래(셰이더가 0.271에서 가른다). 머리카락 표시는 전부 초록
 import numpy as np
 from PIL import Image,ImageDraw
 from scipy import ndimage as nd
