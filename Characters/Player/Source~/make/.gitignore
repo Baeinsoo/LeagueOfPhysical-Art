@@ -1,0 +1,19 @@
+# 다시 만들면 나오는 것
+__pycache__/
+body/fit_*.npz
+body/r_*.npz
+body/e2_*.npz
+body/all*.npz
+body/vote_*.npz
+body/hid_*.npy
+body/bw3_*.txt
+body/sec.png
+body/solved.npz
+bald/n9_*.npz
+bald/at_*.npz
+game/*.npz
+game/*.png
+game/out/
+bald/n9_*.png
+bald/at_*.png
+bald/zz.png
